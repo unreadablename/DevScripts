@@ -1,0 +1,53 @@
+{
+  "name": "Doop",
+  "slug": "doop",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-12-06",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": [
+    "amd64"
+  ],
+  "interface_port": 4400,
+  "documentation": "https://doop.design/docs/self-hosting",
+  "website": "https://doop.design/",
+  "repository": "https://github.com/doop-design/doop",
+  "logo": "https://cdn.jsdelivr.net/gh/doop-design/doop@main/public/logo.png",
+  "description": "Doop is an open-source multiplayer design canvas for people and AI agents. Designs are frames of real HTML on a shareable canvas, edited in the browser with live cursors and comments, while agents such as Claude Code or Cursor design on the same canvas through the built-in MCP server.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/doop.sh",
+      "config_path": "/opt/doop/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign-up is open to anyone who can reach the instance, and no account is an admin. Restrict it with SIGNUP_EMAIL_DOMAINS in /opt/doop/.env; ADMIN_EMAILS only works once SMTP is configured.",
+      "type": "warning"
+    },
+    {
+      "text": "BETTER_AUTH_URL in /opt/doop/.env must be the exact address users open. Behind a domain or reverse proxy, change it and run systemctl restart doop. Use HTTPS there: some editor features need a secure context.",
+      "type": "warning"
+    },
+    {
+      "text": "AI agents connect to the MCP server at the same address under /mcp.",
+      "type": "info"
+    }
+  ]
+}
