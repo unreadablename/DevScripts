@@ -18,7 +18,8 @@ $STD apt install -y \
   chromium \
   fonts-liberation \
   fonts-dejavu-core \
-  fonts-noto-color-emoji
+  fonts-noto-color-emoji \
+  ghostscript
 msg_ok "Installed Dependencies"
 
 PG_VERSION="16" setup_postgresql
